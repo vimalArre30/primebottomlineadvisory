@@ -19,12 +19,15 @@ export default function AdvisoryHeader({
           <AdvisoryLogo onDark />
         </a>
         <nav>
-          <a className="n" href={`${base}#founders`}>
-            Founders
-          </a>
-          <a className="n" href={`${base}#business`}>
-            Established businesses
-          </a>
+          <div className="dd">
+            <button type="button" className="n dd-t" aria-haspopup="true">
+              Customers <span aria-hidden="true">▾</span>
+            </button>
+            <div className="dd-m">
+              <a href={`${base}#founders`}>Founders</a>
+              <a href={`${base}#business`}>Established businesses</a>
+            </div>
+          </div>
           <a className="n" href={`${base}#scope`}>
             Scope
           </a>
