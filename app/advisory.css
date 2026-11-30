@@ -440,3 +440,36 @@
 @media (max-width:900px){.pba .svc-grid,.pba .where,.pba .steps{grid-template-columns:1fr}.pba .steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
 /* header fits 6 links + button on laptop widths */
 @media (min-width:1001px) and (max-width:1200px){.pba .bar nav{gap:16px}.pba .bar nav a.n{font-size:12px;letter-spacing:.04em}.pba .pba-header .btn{padding:12px 16px}}
+/* virtual CFO page: proof strip, gap, lead-by */
+.pba .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:48px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.pba .proof li{padding:20px 20px 0 0;margin-right:20px;border-right:1px solid var(--rule)}
+.pba .proof li:last-child{border-right:0;margin-right:0}
+.pba .proof b{display:block;font-family:Montserrat,sans-serif;font-size:15px;color:var(--green)}
+.pba .proof span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.pba .gap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pba .gap-col{background:var(--white);border:1px solid var(--rule);padding:28px}
+.pba .gap-col.today{border-top:4px solid var(--bad)}
+.pba .gap-col.need{border-top:4px solid var(--green)}
+.pba .gap-col h3{font-family:Montserrat,sans-serif;font-size:18px;color:var(--green);margin:0 0 8px}
+.pba .gap-col ul{margin:0;padding:0;list-style:none}
+.pba .gap-col li{padding:12px 0;border-bottom:1px solid #F0EADD;font-size:15.5px;color:var(--ink-2)}
+.pba .gap-col li:last-child{border-bottom:0}
+.pba .gap-col li b{display:block;color:var(--ink);font-weight:700}
+.pba .gap-result{margin-top:14px!important;padding-top:14px;border-top:2px solid var(--gold-2);font-weight:700;color:var(--green)}
+.pba .steps .n{text-transform:uppercase}
+.pba .lead-by{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--gold);padding:32px}
+.pba .lead-by img{width:240px;height:280px;object-fit:cover;object-position:center 20%}
+.pba .lead-by p{color:var(--ink-2);margin:14px 0 22px!important;max-width:64ch}
+@media (max-width:900px){.pba .proof,.pba .gap{grid-template-columns:1fr 1fr}.pba .lead-by{grid-template-columns:1fr}.pba .lead-by img{width:100%;height:320px}}
+@media (max-width:600px){.pba .proof,.pba .gap{grid-template-columns:1fr}.pba .proof li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}}
+/* header dropdowns: Customers, Offerings */
+.pba .bar nav .dd{position:relative}
+.pba .bar nav .dd-t{background:none;border:0;padding:0;cursor:pointer;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream);display:inline-flex;align-items:center;gap:6px;height:calc(var(--sub-h) - 3px)}
+.pba .bar nav .dd-t span{font-size:10px;color:var(--gold-2)}
+.pba .bar nav .dd-t:hover,.pba .bar nav .dd:focus-within .dd-t{color:var(--gold-2)}
+.pba .bar nav .dd-m{display:none;position:absolute;top:100%;left:-16px;min-width:230px;background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--gold);box-shadow:var(--shadow);padding:6px 0;z-index:50}
+.pba .bar nav .dd:hover .dd-m,.pba .bar nav .dd:focus-within .dd-m{display:block}
+.pba .bar nav .dd-m a{display:block;padding:11px 16px;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--green);text-decoration:none;white-space:nowrap}
+.pba .bar nav .dd-m a:hover,.pba .bar nav .dd-m a:focus-visible{background:var(--cream)}
+@media (min-width:1001px) and (max-width:1200px){.pba .bar nav .dd-t{font-size:12px;letter-spacing:.04em}}
+@media (max-width:1000px){.pba .bar nav .dd{display:none}}
