@@ -266,25 +266,6 @@ export default function VirtualCfoPage() {
             </div>
           </section>
 
-          <section className="block" id="lead" data-section="vcfo-lead">
-            <div className="lead-by">
-              <img src="/team/swetha-ranganathan.jpg" alt="Swetha Ranganathan" />
-              <div>
-                <div className="eyebrow">Meet your advisor</div>
-                <h2 className="h2">Swetha Ranganathan, Chartered Accountant</h2>
-                <p>
-                  Swetha helps growing companies build institutional-grade finance functions without slowing down growth.
-                  She brings more than ten years of hands-on work in corporate finance, indirect tax, financial strategy
-                  and due diligence, with large engineering firms and established audit and advisory practices. Her
-                  work spans infrastructure, real estate, healthcare, education and D2C.
-                </p>
-                <a className="btn line" href="/team">
-                  Meet the team →
-                </a>
-              </div>
-            </div>
-          </section>
-
           <section className="block" id="where" data-section="vcfo-where">
             <div className="block-h">
               <div>
