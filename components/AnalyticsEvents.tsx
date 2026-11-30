@@ -23,6 +23,8 @@ function activeTrack(el?: Element | null): string {
 }
 
 function bookPlacement(a: Element, t: string, text: string): string {
+  const tagged = a.closest<HTMLElement>("[data-book]")?.dataset.book; // service pages tag their booking blocks
+  if (tagged) return tagged;
   if (a.closest(".fit")) return `selfcheck_${t}`;
   if (a.closest("footer")) return "footer";
   if (a.closest("#book-founders")) return "book_founders";

@@ -403,3 +403,40 @@
 .pba .bar nav .dd-m a{display:block;padding:11px 16px;font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--green);text-decoration:none;white-space:nowrap}
 .pba .bar nav .dd-m a:hover,.pba .bar nav .dd-m a:focus-visible{background:var(--cream)}
 @media (max-width:1000px){.pba .bar nav .dd{display:none}}
+/* ---------- service pages (/services/...) ---------- */
+.pba .hero-more{margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+.pba .hero-more a{font-weight:700;color:var(--green);text-decoration:none;border-bottom:2px solid var(--gold-2)}
+.pba .svc-hero{padding:56px 0 64px;border-bottom:1px solid var(--rule)}
+.pba .crumbs{font-size:13px;color:var(--grey);margin-bottom:28px}
+.pba .crumbs a{color:var(--grey);text-decoration:none}.pba .crumbs a:hover{color:var(--green)}
+.pba .crumbs span{margin:0 4px}
+.pba .svc-hero h1{font-size:clamp(34px,4.8vw,56px);line-height:1.07;font-weight:700;color:var(--green);margin:14px 0 20px;max-width:22ch;letter-spacing:-.01em}
+.pba .svc-hero .lead{font-size:20px;color:var(--ink-2);max-width:60ch}
+.pba .svc-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.pba .h2{font-family:Montserrat,sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--green);margin:8px 0 0;font-weight:700;max-width:28ch}
+.pba .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pba .svc-card{background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--gold);padding:24px}
+.pba .svc-card h3{font-size:19px;color:var(--green);margin:0 0 8px}
+.pba .svc-card p{color:var(--ink-2);font-size:15.5px}
+.pba .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:0;border-top:1px solid var(--rule)}
+.pba .steps li{padding:28px 28px 8px 0;margin-right:28px;border-right:1px solid var(--rule)}
+.pba .steps li:last-child{border-right:0;margin-right:0}
+.pba .steps .n{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+.pba .steps h3{font-size:21px;color:var(--green);margin:8px 0}
+.pba .steps p{color:var(--ink-2);font-size:16px}
+.pba .cmp-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--rule)}
+.pba .cmp{width:100%;border-collapse:collapse;font-size:15.5px;min-width:620px}
+.pba .cmp th,.pba .cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid #F0EADD}
+.pba .cmp th{font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);background:var(--cream-2)}
+.pba .cmp th.us{background:var(--green);color:var(--cream)}
+.pba .cmp td.us{background:var(--good-bg);font-weight:700;color:var(--green)}
+.pba .cmp td:first-child{font-weight:600}
+.pba .where{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pba .where>div{background:var(--white);border:1px solid var(--rule);padding:24px}
+.pba .where h3{font-size:19px;color:var(--green);margin:0 0 8px}
+.pba .where p{color:var(--ink-2);font-size:15.5px}
+.pba .svc section.block:last-child{margin-bottom:0}
+.pba .svc + .pba-footer{margin-top:0}
+@media (max-width:900px){.pba .svc-grid,.pba .where,.pba .steps{grid-template-columns:1fr}.pba .steps li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}}
+/* header fits 6 links + button on laptop widths */
+@media (min-width:1001px) and (max-width:1200px){.pba .bar nav{gap:16px}.pba .bar nav a.n{font-size:12px;letter-spacing:.04em}.pba .pba-header .btn{padding:12px 16px}}

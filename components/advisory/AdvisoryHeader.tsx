@@ -28,6 +28,14 @@ export default function AdvisoryHeader({
               <a href={`${base}#business`}>Established businesses</a>
             </div>
           </div>
+          <div className="dd">
+            <button type="button" className="n dd-t" aria-haspopup="true">
+              Offerings <span aria-hidden="true">▾</span>
+            </button>
+            <div className="dd-m">
+              <a href="/services/virtual-cfo">Virtual CFO</a>
+            </div>
+          </div>
           <a className="n" href={`${base}#scope`}>
             Scope
           </a>

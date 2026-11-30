@@ -8,7 +8,8 @@ export default function AdvisoryHero() {
           <p className="lead">
             Two kinds of companies work with us. Founders building toward their next round, who want to go in prepared
             and keep as much equity as they can. Established businesses building toward a big exit, through an IPO or a
-            strategic sale. We start by running the finance, and stay with you all the way there.
+            strategic sale. We start as your virtual CFO, running the finance from our offices in Coimbatore and
+            Bengaluru, and stay with you all the way there.
           </p>
           <div className="rule-line" aria-hidden="true">
             <div className="z"></div>
@@ -26,6 +27,9 @@ export default function AdvisoryHero() {
               </svg>
             </div>
           </div>
+          <p className="hero-more">
+            Looking for a virtual CFO? <a href="/services/virtual-cfo">See what's included and how we start →</a>
+          </p>
         </div>
         <div className="doors">
           <a className="door f" href="#founders">
