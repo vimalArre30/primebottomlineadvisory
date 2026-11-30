@@ -54,6 +54,9 @@ export default function AdvisoryFooter(_props: { standalone?: boolean }) {
                 </a>
               </li>
               <li>
+                <a href="/team">Our team</a>
+              </li>
+              <li>
                 <a href={LINKEDIN} target="_blank" rel="noopener" className="foot-li">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
                     <path fill="#A8915F" d={LINKEDIN_ICON} />

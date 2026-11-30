@@ -18,7 +18,10 @@ export function viewport(): "mobile" | "tablet" | "desktop" {
 }
 
 export function pageType(): string {
-  return window.location.pathname.startsWith("/privacy") ? "privacy" : "home";
+  const p = window.location.pathname;
+  if (p.startsWith("/privacy")) return "privacy";
+  if (p.startsWith("/team")) return "team";
+  return "home";
 }
 
 export function track(name: string, params: Params = {}) {

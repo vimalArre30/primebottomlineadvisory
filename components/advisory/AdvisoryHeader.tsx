@@ -20,6 +20,9 @@ export default function AdvisoryHeader({ base = "", standalone = true }: { base?
           <a className="n" href={`${base}#scope`}>
             Scope
           </a>
+          <a className="n" href="/team">
+            Team
+          </a>
           {standalone ? (
             <a className="n" href={FUND_SITE} target="_blank" rel="noopener">
               Ventures ↗
