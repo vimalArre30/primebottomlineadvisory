@@ -1,7 +1,15 @@
 import AdvisoryLogo from "./AdvisoryLogo";
 import { FUND_SITE } from "@/lib/advisory-config";
 // Advisory header: the sticky top bar of the site.
-export default function AdvisoryHeader({ base = "", standalone = true }: { base?: string; standalone?: boolean }) {
+export default function AdvisoryHeader({
+  base = "",
+  standalone = true,
+  bookHref
+}: {
+  base?: string;
+  standalone?: boolean;
+  bookHref?: string;
+}) {
   // standalone: on www.primebottomlineadvisory.in this is the top bar (no fund header above it)
   // base="/advisory" when used on another page (e.g. /advisory/privacy) so the links go back to the page sections
   return (
@@ -28,7 +36,7 @@ export default function AdvisoryHeader({ base = "", standalone = true }: { base?
               Ventures ↗
             </a>
           ) : null}
-          <a className="btn" href={`${base}#book`}>
+          <a className="btn" href={bookHref ?? `${base}#book`}>
             Schedule a call
           </a>
         </nav>

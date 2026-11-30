@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import AdvisoryLogo from "./AdvisoryLogo";
+import AdvisoryHeader from "./AdvisoryHeader";
 import { CALENDLY } from "@/lib/advisory-config";
 
 // /team — "Who you work with". Ported from the approved design (PBA Team Page B Mandate V1).
@@ -164,16 +165,14 @@ export default function TeamPage() {
   const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // nav colour, parallax, reveal-on-scroll and the count-up numbers (same behaviour as the design file)
+  // parallax, reveal-on-scroll and the count-up numbers (same behaviour as the design file)
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const nav = el.querySelector<HTMLElement>(".pt-nav")!;
     const hero = el.querySelector<HTMLElement>(".hero")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pars = Array.from(el.querySelectorAll<HTMLElement>("[data-par]"));
     const onScroll = () => {
-      nav.classList.toggle("solid", scrollY > hero.offsetHeight - 90);
       if (!reduce && scrollY < hero.offsetHeight)
         pars.forEach((p) => (p.style.transform = `translateY(${scrollY * Number(p.dataset.par)}px)`));
     };
@@ -262,37 +261,10 @@ export default function TeamPage() {
 
   return (
     <div className={open ? "pt d-open" : "pt"} ref={root}>
-      <nav className="pt-nav">
-        <div className="wrap in">
-          <a href="/" aria-label="Prime Bottomline Advisory home">
-            <span className="lg-dark logo">
-              <AdvisoryLogo onDark />
-            </span>
-            <span className="lg-light logo">
-              <AdvisoryLogo />
-            </span>
-          </a>
-          <ul>
-            <li>
-              <a href="/#founders">Founders</a>
-            </li>
-            <li>
-              <a href="/#business">Established businesses</a>
-            </li>
-            <li>
-              <a href="#team" className="act">
-                People
-              </a>
-            </li>
-            <li>
-              <a href="#enquiries">Enquiries</a>
-            </li>
-          </ul>
-          <a className="btn" href={CALENDLY.business} target="_blank" rel="noopener">
-            Book a call
-          </a>
-        </div>
-      </nav>
+      {/* Same top bar as the rest of the site */}
+      <div className="pba standalone pt-head">
+        <AdvisoryHeader base="/" bookHref="#enquiries" />
+      </div>
 
       <header className="hero" data-section="team-hero">
         <div className="grid-lines" data-par="0.15"></div>
