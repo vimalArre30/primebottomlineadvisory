@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { track } from "@/lib/analytics";
+import { pageType, track } from "@/lib/analytics";
 
 // One place for the page-wide GA4 events. Reads the DOM instead of needing attributes on every link:
 //   - clicks on links (booking, contact, outbound, navigation)
@@ -53,6 +53,11 @@ export default function AnalyticsEvents() {
         const placement = bookPlacement(a, t, text);
         track("schedule_call_click", { placement, track: t, link_text: text });
         return;
+      }
+      // Top-bar "Schedule a call": only scrolls to a booking section, so it is counted apart from the
+      // Calendly click. screen_name says which page it was clicked on. nav_click still fires below.
+      if (a.matches(".pba-header .btn")) {
+        track("home_schedule_call_click", { screen_name: pageType(), link_text: text });
       }
       // Self-check button: scrolls to the booking band of that track
       const result = a.closest(".fit-result");

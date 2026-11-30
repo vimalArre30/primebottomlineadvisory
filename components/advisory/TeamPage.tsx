@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import AdvisoryLogo from "./AdvisoryLogo";
 import AdvisoryHeader from "./AdvisoryHeader";
+import useColourInView from "./useColourInView";
 import { CALENDLY } from "@/lib/advisory-config";
 
 // /team — "Who you work with". Ported from the approved design (PBA Team Page B Mandate V1).
@@ -164,6 +165,7 @@ export default function TeamPage() {
   const lastFocus = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  useColourInView(root);
 
   // parallax, reveal-on-scroll and the count-up numbers (same behaviour as the design file)
   useEffect(() => {

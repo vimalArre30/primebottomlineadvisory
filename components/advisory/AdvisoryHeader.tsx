@@ -1,4 +1,5 @@
 import AdvisoryLogo from "./AdvisoryLogo";
+import MobileMenu from "./MobileMenu";
 import { FUND_SITE } from "@/lib/advisory-config";
 // Advisory header: the sticky top bar of the site.
 export default function AdvisoryHeader({
@@ -50,6 +51,7 @@ export default function AdvisoryHeader({
           <a className="btn" href={bookHref ?? `${base}#book`}>
             Schedule a call
           </a>
+          <MobileMenu base={base} standalone={standalone} fundSite={FUND_SITE} />
         </nav>
       </div>
     </header>

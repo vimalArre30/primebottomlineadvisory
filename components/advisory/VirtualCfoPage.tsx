@@ -243,23 +243,23 @@ export default function VirtualCfoPage() {
                 <tbody>
                   <tr>
                     <td>Time commitment</td>
-                    <td className="us">Remote, scoped to defined deliverables and hours each month</td>
-                    <td>A set number of days a week, often with time on site</td>
+                    <td className="us" data-label="Virtual CFO">Remote, scoped to defined deliverables and hours each month</td>
+                    <td data-label="Fractional CFO">A set number of days a week, often with time on site</td>
                   </tr>
                   <tr>
                     <td>Cost</td>
-                    <td className="us">Lower, and scales with your stage</td>
-                    <td>Higher, depending on scope and seniority</td>
+                    <td className="us" data-label="Virtual CFO">Lower, and scales with your stage</td>
+                    <td data-label="Fractional CFO">Higher, depending on scope and seniority</td>
                   </tr>
                   <tr>
                     <td>Engagement style</td>
-                    <td className="us">Structured and process-driven, with technology-led reporting and dashboards</td>
-                    <td>Deeply embedded: a senior, board-facing role in the business</td>
+                    <td className="us" data-label="Virtual CFO">Structured and process-driven, with technology-led reporting and dashboards</td>
+                    <td data-label="Fractional CFO">Deeply embedded: a senior, board-facing role in the business</td>
                   </tr>
                   <tr>
                     <td>Best for</td>
-                    <td className="us">Startups and scale-ups that need disciplined MIS, compliance and forecasting</td>
-                    <td>Larger scale-ups that need hands-on leadership and a heavy investor interface</td>
+                    <td className="us" data-label="Virtual CFO">Startups and scale-ups that need disciplined MIS, compliance and forecasting</td>
+                    <td data-label="Fractional CFO">Larger scale-ups that need hands-on leadership and a heavy investor interface</td>
                   </tr>
                 </tbody>
               </table>

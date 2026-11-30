@@ -464,3 +464,47 @@
 @media (max-width:600px){.pba .proof,.pba .gap{grid-template-columns:1fr}.pba .proof li{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding-bottom:14px}}
 @media (min-width:1001px) and (max-width:1200px){.pba .bar nav .dd-t{font-size:12px;letter-spacing:.04em}}
 @media (max-width:1000px){.pba .bar nav .dd{display:none}}
+
+/* mobile header menu: replaces the desktop links, which are hidden at these widths */
+.pba .mnav{display:none}
+@media (max-width:1000px){
+  .pba .mnav{display:block}
+  .pba .bar nav{gap:10px}
+}
+.pba .mnav-t{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid rgba(245,239,227,.35);padding:0;cursor:pointer;color:var(--cream)}
+.pba .mnav-i,.pba .mnav-i::before,.pba .mnav-i::after{display:block;width:20px;height:2px;background:currentColor}
+.pba .mnav-i{position:relative}
+.pba .mnav-i::before,.pba .mnav-i::after{content:"";position:absolute;left:0}
+.pba .mnav-i::before{top:-6px}
+.pba .mnav-i::after{top:6px}
+.pba .mnav-t[aria-expanded="true"] .mnav-i{background:transparent}
+.pba .mnav-t[aria-expanded="true"] .mnav-i::before{top:0;transform:rotate(45deg);background:var(--cream)}
+.pba .mnav-t[aria-expanded="true"] .mnav-i::after{top:0;transform:rotate(-45deg);background:var(--cream)}
+.pba .mnav-panel{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - var(--sub-h));max-height:calc(100dvh - var(--sub-h));overflow-y:auto;overscroll-behavior:contain;background:var(--white);border-top:3px solid var(--gold);box-shadow:var(--shadow);padding:8px 0 12px;text-align:left}
+.pba .mnav-panel[hidden]{display:none}
+.pba .bar nav .mnav-panel a{display:block;padding:13px 24px;font-family:Montserrat,sans-serif;font-size:15px;font-weight:700;color:var(--green);text-decoration:none}
+.pba .bar nav .mnav-panel a:active,.pba .bar nav .mnav-panel a:focus-visible{background:var(--cream)}
+.pba .mnav-h{padding:12px 24px 4px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.pba .mnav-sep{height:1px;background:var(--rule);margin:8px 24px}
+@media (max-width:400px){
+  .pba .bar{gap:10px}
+  .pba .bar nav{gap:8px}
+  .pba .pba-header .logo svg{height:24px}
+  .pba .pba-header .bar nav .btn{padding:11px 10px;font-size:11px;letter-spacing:.05em}
+}
+
+/* comparison table: one block per row on phones, so both options are visible without swiping */
+@media (max-width:640px){
+  .pba .cmp{display:block;min-width:0}
+  .pba .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pba .cmp tbody,.pba .cmp tr,.pba .cmp td{display:block}
+  .pba .cmp td:first-child{background:var(--cream-2);font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+  .pba .cmp td[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+}
+/* very narrow phones: keep the logo, booking button and menu button on one line */
+@media (max-width:359px){
+  .pba .pba-header .wrap.bar{padding-left:12px;padding-right:12px;gap:8px}
+  .pba .pba-header .logo svg{height:21px}
+  .pba .pba-header .bar nav{gap:6px}
+  .pba .pba-header .bar nav .btn{padding:10px 8px;font-size:10px;letter-spacing:.03em}
+}

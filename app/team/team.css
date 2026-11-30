@@ -149,3 +149,27 @@
 .pt .pt-head .pba-header{position:relative;top:0}
 .pt .pt-head .wrap{max-width:1180px;padding:0 24px}
 .pt .pt-head .pba-header .btn{padding:14px 22px;font-size:13px;letter-spacing:.1em;border:0;gap:10px;transition:none}
+
+/* Phones and tablets: the bio is always open here, so it sits below the photo instead of over the face. */
+@media (max-width:900px){
+.pt .split .card{height:auto;display:flex;flex-direction:column}
+.pt .split .card img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:520px;object-position:center 20%;transform:none}
+.pt .split .card .shade,.pt .split .card .mono{display:none}
+.pt .split .card .body{position:static;padding:24px 24px 28px}
+.pt .split .card .num{top:18px;left:20px;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+}
+/* Tablets: two cards side by side, so the portraits aren't cropped into a wide box. */
+@media (min-width:600px) and (max-width:900px){
+.pt .split{flex-direction:row;align-items:stretch}
+.pt .split .card{flex:1 1 0!important;min-width:0}
+.pt .split .card h3{font-size:28px}
+}
+/* Colour follows scrolling on phones and tablets (data-lit is set by useColourInView). */
+@media (max-width:900px){
+.pt .split .card img{filter:grayscale(1)}
+.pt .split .card[data-lit] img{filter:grayscale(0)}
+}
+/* Green fade over the lower part of each photo, blending into the text panel and staying below the face. */
+@media (max-width:900px){
+.pt .split .card .shade{display:block;inset:0 0 auto 0;aspect-ratio:4/5;max-height:520px;pointer-events:none;background:linear-gradient(180deg,rgba(28,40,26,0) 58%,rgba(28,40,26,.55) 80%,var(--deep) 100%)}
+}
