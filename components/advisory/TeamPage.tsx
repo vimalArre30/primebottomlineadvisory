@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import AdvisoryLogo from "./AdvisoryLogo";
+import AdvisoryFooter from "./AdvisoryFooter";
 import AdvisoryHeader from "./AdvisoryHeader";
 import useColourInView from "./useColourInView";
 import { CALENDLY } from "@/lib/advisory-config";
@@ -262,160 +262,156 @@ export default function TeamPage() {
   });
 
   return (
-    <div className={open ? "pt d-open" : "pt"} ref={root}>
-      {/* Same top bar as the rest of the site */}
-      <div className="pba standalone pt-head">
-        <AdvisoryHeader base="/" bookHref="#enquiries" />
-      </div>
-
-      <header className="hero" data-section="team-hero">
-        <div className="grid-lines" data-par="0.15"></div>
-        <svg className="zig" data-par="0.35" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 80 H360 L392 36 L430 72 L466 36 L500 80 H1160" fill="none" stroke="#A8915F" strokeWidth="2" opacity=".55" />
-          <path d="M1160 80 H1440" fill="none" stroke="#F5EFE3" strokeWidth="2" opacity=".25" />
-        </svg>
-        <div className="wrap">
-          <p className="eyebrow rv">The people behind the advisory</p>
-          <h1 className="rv d1">
-            Judgement you can put <span>your name</span> to.
-          </h1>
-          <div className="hero-foot rv d2">
-            <p>At Prime Bottomline Advisory, that&apos;s two senior people, and both of them work on your account.</p>
-            <div className="scroll-cue">
-              <i></i>Meet them
-            </div>
-          </div>
+    <>
+      <div className={open ? "pt d-open" : "pt"} ref={root}>
+        {/* Same top bar as the rest of the site */}
+        <div className="pba standalone pt-head">
+          <AdvisoryHeader base="/" bookHref="#enquiries" />
         </div>
-      </header>
 
-      <section className="team" id="team" data-section="team-people">
-        <div className="wrap">
-          <div className="team-head">
-            <div>
-              <p className="eyebrow dark rv">Leadership</p>
-              <h2 className="rv d1">Two people. One view of your business.</h2>
-            </div>
-            <p className="rv d2">
-              An operator who has built and run businesses, and a Chartered Accountant who has spent a decade inside the
-              books of other people&apos;s. Hover over a profile to read a summary, or open it for the full record.
-            </p>
-          </div>
-
-          <div className="split rv d2">
-            <div className="card" {...cardProps("vimal")}>
-              <div className="mono">VK</div>
-              <img src="/team/vimal-kumar.jpg" alt="Vimal Kumar" />
-              <div className="shade"></div>
-              <div className="num">01</div>
-              <div className="body">
-                <h3>Vimal Kumar</h3>
-                <div className="role">Founder · IIM Calcutta</div>
-                <div className="more">
-                  <p>
-                    Thirteen years in product, growth and operations at Star TV, Hotstar, ByteDance and Arré Voice.
-                    Founder of two startups. Leads financial models, deal structure and investor relationships.
-                  </p>
-                  <span className="open">Full profile →</span>
-                </div>
-              </div>
-            </div>
-            <div className="card" {...cardProps("swetha")}>
-              <div className="mono">SR</div>
-              <img src="/team/swetha-ranganathan.jpg" alt="Swetha Ranganathan" />
-              <div className="shade"></div>
-              <div className="num">02</div>
-              <div className="body">
-                <h3>Swetha Ranganathan</h3>
-                <div className="role">Co-founder · Chartered Accountant</div>
-                <div className="more">
-                  <p>
-                    Ten years in corporate finance, indirect tax and due diligence at BDO India, Tata Consulting
-                    Engineers and MGB Advisors, among others. Runs controllership, compliance and every engagement day to
-                    day.
-                  </p>
-                  <span className="open">Full profile →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="ledger" data-section="team-experience">
-        <div className="wrap">
-          <p className="eyebrow rv">Where the experience comes from</p>
-          <h2 className="rv d1">
-            Large companies, established audit and advisory firms, and businesses we built ourselves.
-          </h2>
-          <div className="stats rv d2">
-            <div>
-              <b data-count="23">0</b>
-              <span>years of combined experience</span>
-            </div>
-            <div>
-              <b data-count="9">0</b>
-              <span>organisations worked at, before PBA</span>
-            </div>
-            <div>
-              <b data-count="2">0</b>
-              <span>businesses founded and run</span>
-            </div>
-            <div>
-              <b data-count="5">0</b>
-              <span>sectors advised on</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="enq" id="enquiries" data-section="team-enquiries">
-        <div className="wrap enq-grid">
-          <div>
-            <p className="eyebrow rv">Confidential enquiries</p>
-            <h2 className="rv d1">Start with thirty minutes.</h2>
-          </div>
-          <div className="rv d2">
-            <p>
-              Tell us where the business is and what&apos;s keeping you up. We&apos;ll tell you honestly whether we&apos;re
-              the right people for it.
-            </p>
-            <a className="btn" href={CALENDLY.business} target="_blank" rel="noopener">
-              Book a call <span className="arr">→</span>
-            </a>
-            <div className="contacts">
-              <a href={`mailto:${EMAIL.swetha}`}>
-                <span>{EMAIL.swetha}</span>
-                <small>Engagements</small>
-              </a>
-              <a href={`mailto:${EMAIL.vimal}`}>
-                <span>{EMAIL.vimal}</span>
-                <small>Founder</small>
-              </a>
-            </div>
-          </div>
-        </div>
-        <footer className="pt-foot">
+        <header className="hero" data-section="team-hero">
+          <div className="grid-lines" data-par="0.15"></div>
+          <svg className="zig" data-par="0.35" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 80 H360 L392 36 L430 72 L466 36 L500 80 H1160" fill="none" stroke="#A8915F" strokeWidth="2" opacity=".55" />
+            <path d="M1160 80 H1440" fill="none" stroke="#F5EFE3" strokeWidth="2" opacity=".25" />
+          </svg>
           <div className="wrap">
-            <a href="/" className="logo" aria-label="Prime Bottomline Advisory home">
-              <AdvisoryLogo onDark />
-            </a>
-            <span>Coimbatore · Bengaluru</span>
-            <span>An advisory arm of Prime Bottomline Ventures LLP</span>
-            <a href="/privacy">Privacy and cookies</a>
+            <p className="eyebrow rv">The people behind the advisory</p>
+            <h1 className="rv d1">
+              Judgement you can put <span>your name</span> to.
+            </h1>
+            <div className="hero-foot rv d2">
+              <p>At Prime Bottomline Advisory, that&apos;s two senior people, and both of them work on your account.</p>
+              <div className="scroll-cue">
+                <i></i>Meet them
+              </div>
+            </div>
           </div>
-        </footer>
-      </section>
+        </header>
 
-      <div className="drawer-bg" onClick={closeD}></div>
-      <aside className="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Profile" aria-hidden={!open}>
-        <div className="d-top">
-          <span className="eyebrow dark">{open === "swetha" ? "02 — Co-founder" : "01 — Founder"}</span>
-          <button className="d-close" ref={closeRef} aria-label="Close" onClick={closeD}>
-            ×
-          </button>
-        </div>
-        <div className="d-body">{open === "vimal" ? <VimalProfile /> : open === "swetha" ? <SwethaProfile /> : null}</div>
-      </aside>
-    </div>
+        <section className="team" id="team" data-section="team-people">
+          <div className="wrap">
+            <div className="team-head">
+              <div>
+                <p className="eyebrow dark rv">Leadership</p>
+                <h2 className="rv d1">Two people. One view of your business.</h2>
+              </div>
+              <p className="rv d2">
+                An operator who has built and run businesses, and a Chartered Accountant who has spent a decade inside the
+                books of other people&apos;s. Hover over a profile to read a summary, or open it for the full record.
+              </p>
+            </div>
+
+            <div className="split rv d2">
+              <div className="card" {...cardProps("vimal")}>
+                <div className="mono">VK</div>
+                <img src="/team/vimal-kumar.jpg" alt="Vimal Kumar" />
+                <div className="shade"></div>
+                <div className="num">01</div>
+                <div className="body">
+                  <h3>Vimal Kumar</h3>
+                  <div className="role">Founder · IIM Calcutta</div>
+                  <div className="more">
+                    <p>
+                      Thirteen years in product, growth and operations at Star TV, Hotstar, ByteDance and Arré Voice.
+                      Founder of two startups. Leads financial models, deal structure and investor relationships.
+                    </p>
+                    <span className="open">Full profile →</span>
+                  </div>
+                </div>
+              </div>
+              <div className="card" {...cardProps("swetha")}>
+                <div className="mono">SR</div>
+                <img src="/team/swetha-ranganathan.jpg" alt="Swetha Ranganathan" />
+                <div className="shade"></div>
+                <div className="num">02</div>
+                <div className="body">
+                  <h3>Swetha Ranganathan</h3>
+                  <div className="role">Co-founder · Chartered Accountant</div>
+                  <div className="more">
+                    <p>
+                      Ten years in corporate finance, indirect tax and due diligence at BDO India, Tata Consulting
+                      Engineers and MGB Advisors, among others. Runs controllership, compliance and every engagement day to
+                      day.
+                    </p>
+                    <span className="open">Full profile →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ledger" data-section="team-experience">
+          <div className="wrap">
+            <p className="eyebrow rv">Where the experience comes from</p>
+            <h2 className="rv d1">
+              Large companies, established audit and advisory firms, and businesses we built ourselves.
+            </h2>
+            <div className="stats rv d2">
+              <div>
+                <b data-count="23">0</b>
+                <span>years of combined experience</span>
+              </div>
+              <div>
+                <b data-count="9">0</b>
+                <span>organisations worked at, before PBA</span>
+              </div>
+              <div>
+                <b data-count="2">0</b>
+                <span>businesses founded and run</span>
+              </div>
+              <div>
+                <b data-count="5">0</b>
+                <span>sectors advised on</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="enq" id="enquiries" data-section="team-enquiries">
+          <div className="wrap enq-grid">
+            <div>
+              <p className="eyebrow rv">Confidential enquiries</p>
+              <h2 className="rv d1">Start with thirty minutes.</h2>
+            </div>
+            <div className="rv d2">
+              <p>
+                Tell us where the business is and what&apos;s keeping you up. We&apos;ll tell you honestly whether we&apos;re
+                the right people for it.
+              </p>
+              <a className="btn" href={CALENDLY.business} target="_blank" rel="noopener">
+                Book a call <span className="arr">→</span>
+              </a>
+              <div className="contacts">
+                <a href={`mailto:${EMAIL.swetha}`}>
+                  <span>{EMAIL.swetha}</span>
+                  <small>Engagements</small>
+                </a>
+                <a href={`mailto:${EMAIL.vimal}`}>
+                  <span>{EMAIL.vimal}</span>
+                  <small>Founder</small>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="drawer-bg" onClick={closeD}></div>
+        <aside className="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Profile" aria-hidden={!open}>
+          <div className="d-top">
+            <span className="eyebrow dark">{open === "swetha" ? "02 — Co-founder" : "01 — Founder"}</span>
+            <button className="d-close" ref={closeRef} aria-label="Close" onClick={closeD}>
+              ×
+            </button>
+          </div>
+          <div className="d-body">{open === "vimal" ? <VimalProfile /> : open === "swetha" ? <SwethaProfile /> : null}</div>
+        </aside>
+      </div>
+      {/* Same footer as the rest of the site, outside .pt so the Team styles don't change it */}
+      <div className="pba standalone">
+        <AdvisoryFooter standalone />
+      </div>
+    </>
   );
 }

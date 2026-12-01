@@ -113,9 +113,6 @@
 .pt .enq .contacts a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;transition:padding .25s,color .25s}
 .pt .enq .contacts a:hover{padding-left:8px;color:var(--gold)}
 .pt .enq .contacts small{color:rgba(245,239,227,.5);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.pt .pt-foot{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:rgba(245,239,227,.55)}
-.pt .pt-foot .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.pt .pt-foot .logo{width:160px}
 .pt .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .pt .rv.in{opacity:1;transform:none}
 .pt .d1{transition-delay:.12s}
@@ -140,7 +137,6 @@
 
 }
 
-.pt .pt-foot .logo svg{width:100%;height:auto;display:block}
 .pt .card img{object-position:center 25%}
 .pt .d-photo img{object-position:center 20%}
 
