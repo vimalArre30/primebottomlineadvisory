@@ -43,6 +43,9 @@ export default function AdvisoryHeader({
           <a className="n" href="/team">
             Team
           </a>
+          <a className="n" href="/articles">
+            Articles
+          </a>
           {standalone ? (
             <a className="n" href={FUND_SITE} target="_blank" rel="noopener">
               Ventures ↗

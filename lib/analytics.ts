@@ -21,6 +21,7 @@ export function pageType(): string {
   const p = window.location.pathname;
   if (p.startsWith("/privacy")) return "privacy";
   if (p.startsWith("/team")) return "team";
+  if (p.startsWith("/articles")) return "articles";
   if (p.startsWith("/services/")) return "service_" + p.split("/")[2]; // e.g. service_virtual-cfo
   return "home";
 }
