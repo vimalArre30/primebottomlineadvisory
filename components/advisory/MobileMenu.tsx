@@ -58,7 +58,7 @@ export default function MobileMenu({ base, standalone, fundSite }: { base: strin
         <div className="mnav-sep" />
         <a href={`${base}#scope`}>Scope</a>
         <a href="/team">Team</a>
-        <a href="/articles">Articles</a>
+        <a href="/notes">Notes</a>
         {standalone ? (
           <a href={fundSite} target="_blank" rel="noopener">
             Ventures ↗

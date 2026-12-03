@@ -1,6 +1,6 @@
 import type { TeamMember } from "./team";
 
-// Articles shown at /articles. To add one: drop the image in public/articles/ and add an entry here (newest first).
+// Articles shown at /notes. To add one: drop the image in public/notes/ and add an entry here (newest first).
 // The body is a list of paragraphs. "## " starts a sub-heading, "→ " lines in a row become a list, **bold** works, and a line of #hashtags is shown small.
 
 export type Article = {
@@ -22,8 +22,8 @@ export const ARTICLES: Article[] = [
     dek: "Four Indian startups, one pattern: pick one place, one group, one hook, then go deep before you go wide.",
     author: "swetha",
     date: "2026-12-02",
-    image: "/articles/weekend-in-my-apartment.gif",
-    thumb: "/articles/weekend-in-my-apartment-still.jpg",
+    image: "/notes/weekend-in-my-apartment.gif",
+    thumb: "/notes/weekend-in-my-apartment-still.jpg",
     imageAlt: "Children running towards a bouncy castle in an apartment complex, with a chalkboard sign reading “A fun activity today!”",
     body: [
       "## 1. Snabbit",

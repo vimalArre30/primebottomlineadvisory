@@ -6,8 +6,8 @@ import { TEAM } from "@/lib/team";
 import { ARTICLES, formatDate } from "@/lib/articles";
 import { ADVISORY_SITE } from "@/lib/advisory-config";
 
-const url = `${ADVISORY_SITE}/articles`;
-const title = "Articles — Prime Bottomline Advisory";
+const url = `${ADVISORY_SITE}/notes`;
+const title = "Notes — Prime Bottomline Advisory";
 const description = "Writing from Prime Bottomline Advisory.";
 
 export const metadata: Metadata = {
@@ -22,11 +22,11 @@ export default function Page() {
     <div className="pba standalone art">
       <AdvisoryHeader base="/" bookHref="/#book" />
       <main className="art-list wrap">
-        <div className="eyebrow">Articles</div>
+        <div className="eyebrow">Notes</div>
         <h1>Reading from the desk</h1>
         <div className="art-grid">
           {ARTICLES.map((a) => (
-            <a key={a.slug} className="art-card" href={`/articles/${a.slug}`}>
+            <a key={a.slug} className="art-card" href={`/notes/${a.slug}`}>
               <div className="art-img">
                 <img src={a.thumb ?? a.image} alt={a.imageAlt} />
               </div>

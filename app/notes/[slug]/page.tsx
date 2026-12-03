@@ -35,7 +35,7 @@ export const generateStaticParams = () => ARTICLES.map((a) => ({ slug: a.slug })
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
-  const url = `${ADVISORY_SITE}/articles/${a.slug}`;
+  const url = `${ADVISORY_SITE}/notes/${a.slug}`;
   const title = `${a.title} — Prime Bottomline Advisory`;
   return {
     title,
@@ -60,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_MORPH }} />
             </div>
             <div className="art-head">
-              <a className="art-back" href="/articles">← All articles</a>
+              <a className="art-back" href="/notes">← All notes</a>
               <h1>{a.title}</h1>
               <p className="art-dek">{a.dek}</p>
               <div className="art-byline">
