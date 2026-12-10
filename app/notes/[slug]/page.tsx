@@ -9,22 +9,64 @@ import { TEAM } from "@/lib/team";
 import { ARTICLES, formatDate, getArticle } from "@/lib/articles";
 import { ADVISORY_SITE } from "@/lib/advisory-config";
 
-// **bold** inside a paragraph
+// **bold** and [link text](url) inside a paragraph
 const inline = (t: string) =>
-  t.split(/(\*\*[^*]+\*\*)/).map((x, i) => (x.startsWith("**") ? <strong key={i}>{x.slice(2, -2)}</strong> : x));
+  t.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).map((x, i) => {
+    if (x.startsWith("**")) return <strong key={i}>{x.slice(2, -2)}</strong>;
+    const l = x.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return l ? <a key={i} href={l[2]}>{l[1]}</a> : x;
+  });
+
+// Collects the lines in a row that start with `prefix`
+function takeRun(body: string[], i: number, prefix: string | RegExp) {
+  const has = (x: string) => (typeof prefix === "string" ? x.startsWith(prefix) : prefix.test(x));
+  const items: string[] = [];
+  while (i < body.length && has(body[i])) items.push(body[i++]);
+  return { items, next: i };
+}
 
 function renderBody(body: string[]) {
   const out: React.ReactNode[] = [];
-  for (let i = 0; i < body.length; i++) {
+  for (let i = 0; i < body.length; ) {
     const p = body[i];
-    if (p.startsWith("## ")) out.push(<h2 key={i}>{p.slice(3)}</h2>);
-    else if (p.startsWith("→ ")) {
-      const items: string[] = [];
-      while (i < body.length && body[i].startsWith("→ ")) items.push(body[i++].slice(2));
-      i--;
-      out.push(<ul key={i} className="art-list-q">{items.map((t, j) => <li key={j}>{t}</li>)}</ul>);
-    } else if (p.startsWith("#")) out.push(<p key={i} className="art-tags">{p}</p>);
-    else out.push(<p key={i}>{inline(p)}</p>);
+    if (p.startsWith("## ")) {
+      out.push(<h2 key={i}>{p.slice(3)}</h2>);
+      i++;
+    } else if (p.startsWith("→ ")) {
+      const { items, next } = takeRun(body, i, "→ ");
+      out.push(<ul key={i} className="art-list-q">{items.map((t, j) => <li key={j}>{inline(t.slice(2))}</li>)}</ul>);
+      i = next;
+    } else if (p.startsWith("• ")) {
+      const { items, next } = takeRun(body, i, "• ");
+      out.push(<ul key={i} className="art-list-b">{items.map((t, j) => <li key={j}>{inline(t.slice(2))}</li>)}</ul>);
+      i = next;
+    } else if (/^\d+\. /.test(p)) {
+      const { items, next } = takeRun(body, i, /^\d+\. /);
+      out.push(<ol key={i} className="art-list-n">{items.map((t, j) => <li key={j}>{inline(t.replace(/^\d+\. /, ""))}</li>)}</ol>);
+      i = next;
+    } else if (p.startsWith("@ ")) {
+      const { items, next } = takeRun(body, i, "@ ");
+      out.push(
+        <dl key={i} className="art-facts">
+          {items.map((t, j) => {
+            const [k, ...v] = t.slice(2).split("|");
+            return (
+              <div key={j}>
+                <dt>{k.trim()}</dt>
+                <dd>{v.join("|").trim()}</dd>
+              </div>
+            );
+          })}
+        </dl>
+      );
+      i = next;
+    } else if (p.startsWith("#")) {
+      out.push(<p key={i} className="art-tags">{p}</p>);
+      i++;
+    } else {
+      out.push(<p key={i}>{inline(p)}</p>);
+      i++;
+    }
   }
   return out;
 }
@@ -52,12 +94,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="pba standalone art">
       <AdvisoryHeader base="/" bookHref="/#book" />
       <article>
-        <div className="art-top">
+        <div className={a.video ? "art-top wide" : "art-top"}>
           <div className="wrap art-top-in">
             <div className="art-hero">
               {/* the inline script below may set opacity before React loads, so skip the hydration check on this tag */}
-              <img src={a.image} alt={a.imageAlt} suppressHydrationWarning />
-              <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_MORPH }} />
+              {a.video ? (
+                <video className="art-video" src={a.video} poster={a.image} autoPlay loop muted playsInline controls preload="auto" aria-label={a.imageAlt} />
+              ) : (
+                <>
+                  <img src={a.image} alt={a.imageAlt} suppressHydrationWarning />
+                  <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_MORPH }} />
+                </>
+              )}
             </div>
             <div className="art-head">
               <a className="art-back" href="/notes">← All notes</a>

@@ -1,7 +1,10 @@
 import type { TeamMember } from "./team";
 
 // Articles shown at /notes. To add one: drop the image in public/notes/ and add an entry here (newest first).
-// The body is a list of paragraphs. "## " starts a sub-heading, "→ " lines in a row become a list, **bold** works, and a line of #hashtags is shown small.
+// The body is a list of paragraphs:
+//   "## " sub-heading · "→ " lines in a row = gold-ruled list · "• " lines = bullet list · "1. " lines = numbered list
+//   "@ Label | text" lines = the fact strip (client, engagement…) · **bold** and [link text](url) work inside a paragraph
+//   a line starting with # is shown small (hashtags)
 
 export type Article = {
   slug: string;
@@ -12,10 +15,56 @@ export type Article = {
   image: string; // top image on the article page; can be an animated GIF
   thumb?: string; // still used on the list page; defaults to image
   imageAlt: string;
+  video?: string; // optional wide looping video; shown under the title instead of the image (which stays as list/share picture)
   body: string[];
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "structuring-a-growth-partnership",
+    title: "Structuring a growth partnership for a manufacturing client",
+    dek: "How a coffee machine maker got a clear partnership structure, with a proposal delivered within 24 hours of the discovery call.",
+    author: "swetha",
+    date: "2026-12-10",
+    image: "/notes/structuring-a-growth-partnership-poster.jpg",
+    thumb: "/notes/structuring-a-growth-partnership-still.jpg",
+    video: "/notes/structuring-a-growth-partnership.mp4",
+    imageAlt:
+      "Animated summary of the case: a coffee machine manufacturer, a partner who could open doors, the unclear structure, the key questions, the five steps we took, the solution, what the client walked away with, and the key takeaways.",
+    body: [
+      "@ Client | Coffee machine manufacturer",
+      "@ Engagement | Partnership structuring and deal terms",
+      "@ Turnaround | Proposal delivered within 24 hours of the discovery call",
+      "## The situation",
+      "Our client manufactures and sells coffee machines, which are installed in coworking spaces. They wanted to expand in this space, and an outside partner who knew the founders of many coworking spaces could help them get there.",
+      "The client would fund the machines, staff, transport and repairs. The partner would open doors to new coworking spaces and drive the expansion.",
+      "Both sides were keen. The structure was not yet clear.",
+      "## The questions that needed answers",
+      "• Is this a sales business, a rental business, or a revenue-share business?",
+      "• Does it need a new entity, or would a contract do?",
+      "• Who owns the machines, the brand and the technology?",
+      "• How do both sides get a fair return?",
+      "• What happens if the partner does not deliver, or someone walks away early?",
+      "## What we did",
+      "1. **Started with a discovery call.** We got both sides to agree the core model first: revenue share at each coworking space, not machine sales or rentals.",
+      "2. **Tested whether a new entity was needed.** Owning machines alone did not justify one. A shared brand and jointly built intellectual property did.",
+      "3. **Mapped the money at every coworking space.** A clear order of payment, from tax to the final split. Everyone can see where every rupee goes.",
+      "4. **Protected the core business.** Existing coworking spaces, sales and rentals stay with the client. Technology is licensed, not transferred. Budgets, new markets, debt and new partners need both sides to sign off.",
+      "5. **Staged the rollout.** Start small, review against revenue targets, and expand only if the numbers hold.",
+      "## What the client walked away with",
+      "• A clear proposal both sides could react to",
+      "• A payment waterfall that can be modelled and tracked",
+      "• Safeguards for the existing business",
+      "• A phased plan with review points built in",
+      "## Key takeaways",
+      "• Agree the core model before you negotiate the terms.",
+      "• Protect the core business before you share the upside.",
+      "• Ask every partner to prove their contribution in measurable revenue.",
+      "• Start small and expand only when the numbers hold.",
+      "## Planning a partnership or a new venture?",
+      "Get the structure right before the first handshake. [Talk to us](/#book)"
+    ]
+  },
   {
     slug: "startup-terms-decoded-gtm",
     title: "Startup terms, decoded. Part 1: Go-to-Market (GTM)",

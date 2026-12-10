@@ -42,7 +42,7 @@ export function MorphTo() {
     }
     const img = document.querySelector<HTMLElement>(".art-hero img");
     const show = () => {
-      img!.style.opacity = "";
+      if (img) img.style.opacity = ""; // notes with a video hero have no image to animate
     };
     if (!from || !img || from.href !== location.pathname) return show();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
