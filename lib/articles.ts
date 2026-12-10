@@ -15,13 +15,15 @@ export type Article = {
   image: string; // top image on the article page; can be an animated GIF
   thumb?: string; // still used on the list page; defaults to image
   imageAlt: string;
+  draft?: boolean; // true = not published: hidden from the list, sitemap and its own URL (404) until removed
   video?: string; // optional wide looping video; shown under the title instead of the image (which stays as list/share picture)
   body: string[];
 };
 
-export const ARTICLES: Article[] = [
+const ALL: Article[] = [
   {
     slug: "structuring-a-growth-partnership",
+    draft: true,
     title: "Structuring a growth partnership for a manufacturing client",
     dek: "How a coffee machine maker got a clear partnership structure, with a proposal delivered within 24 hours of the discovery call.",
     author: "swetha",
@@ -98,6 +100,8 @@ export const ARTICLES: Article[] = [
     ]
   }
 ];
+
+export const ARTICLES = ALL.filter((a) => !a.draft);
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
