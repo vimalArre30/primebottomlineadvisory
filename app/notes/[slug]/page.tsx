@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="art-hero">
               {/* the inline script below may set opacity before React loads, so skip the hydration check on this tag */}
               {a.video ? (
-                <video className="art-video" src={a.video} poster={a.image} autoPlay loop muted playsInline controls preload="auto" aria-label={a.imageAlt} />
+                <video className="art-video" src={a.video} poster={a.image} autoPlay loop muted playsInline disablePictureInPicture preload="auto" aria-label={a.imageAlt} />
               ) : (
                 <>
                   <img src={a.image} alt={a.imageAlt} suppressHydrationWarning />
