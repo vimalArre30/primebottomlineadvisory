@@ -27,7 +27,7 @@ const ALL: Article[] = [
     title: "Should You Hire a Billing Accountant or Fix the Process First?",
     dek: "A textile company cut invoice preparation from 25 minutes to 5 using AI to organise the billing information it already had, with no new software and no extra hire.",
     author: "swetha",
-    date: "2026-12-21",
+    date: "2026-12-19",
     image: "/notes/hire-or-fix-the-process.jpg",
     thumb: "/notes/hire-or-fix-the-process-still.jpg",
     wide: true,
