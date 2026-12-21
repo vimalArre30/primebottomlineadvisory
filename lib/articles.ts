@@ -16,11 +16,59 @@ export type Article = {
   thumb?: string; // still used on the list page; defaults to image
   imageAlt: string;
   draft?: boolean; // true = not published: hidden from the list, sitemap and its own URL (404) until removed
+  wide?: boolean; // true for a wide (landscape) image: it goes under the title, full width, and skips the card-to-page morph
   video?: string; // optional wide looping video; shown under the title instead of the image (which stays as list/share picture)
   body: string[];
 };
 
 const ALL: Article[] = [
+  {
+    slug: "hire-a-billing-accountant-or-fix-the-process",
+    title: "Should You Hire a Billing Accountant or Fix the Process First?",
+    dek: "A textile company cut invoice preparation from 25 minutes to 5 using AI to organise the billing information it already had, with no new software and no extra hire.",
+    author: "swetha",
+    date: "2026-12-21",
+    image: "/notes/hire-or-fix-the-process.jpg",
+    thumb: "/notes/hire-or-fix-the-process-still.jpg",
+    wide: true,
+    imageAlt:
+      "Should you hire more people or fix the process first? Invoice time reduced from 25 minutes to 5 minutes, with no new software, no senior hire needed and a smoother billing process. Sometimes the answer isn't more people. It's a better process.",
+    body: [
+      "**Quick answer: Fix the process first.** A textile job-work company wanted a senior hire after its billing person left. Instead, we used AI to organise the signed quote sheets and past billing patterns into one reference sheet. The same invoice dropped from 25 minutes to 5, and the senior hire wasn't needed.",
+      "## Why did billing stall when one person left?",
+      "Recently, a textile job-work company I work with as a virtual CFO hit a wall. Their billing person left suddenly.",
+      "Nothing else stopped. Orders kept coming in, work kept moving on the floor, and deliveries went out on time. But every day, the invoices piled up a little more.",
+      "The company already had billing software. Delivery challans were recorded in it, and invoices were raised from it. The software was never the problem. The problem was knowing how to use it for each customer.",
+      "## Why do customers reject invoices?",
+      "Every customer had their own preference on which delivery challans could go into one invoice.",
+      "• One accepted several order numbers and delivery challans in a single invoice.",
+      "• Another wanted a separate invoice for every order number.",
+      "• A third had rules that depended on the type of job work done.",
+      "Get it wrong, and the customer rejects the invoice. That means rework, delay and a longer wait for payment.",
+      "The person who had left carried all of this in their head. A junior accountant had joined the team but never got proper hand-holding or a handover. So when the billing person left, the junior was left guessing.",
+      "Then there were the rates. Each customer had agreed rates for different types of job work, captured in a quote sheet signed by the customer. These were printed, some with handwritten revisions, and kept in different places. Before every invoice, someone had to find the right quote sheet, check the rate, and then remember how that customer liked their challans grouped.",
+      "One invoice was taking the junior accountant about 25 minutes. Not because the work was hard, but because so much of it was searching, checking and guessing.",
+      "## Why look at the process before hiring?",
+      "The Chief Manager, Accounts, reached the natural conclusion: the junior needed support, so the company needed a senior hire.",
+      "It was a reasonable call. But it also meant a bigger salary on the books. Before taking that step, I asked one question: is this a people problem, or an information problem?",
+      "We decided to test the second possibility, without buying anything new.",
+      "## How did AI fix it without new software?",
+      "First, we scanned the signed quote sheets, handwritten changes included, and gave them to AI. It read through them and gave us back an Excel sheet with customer-wise, job-work-wise rates. What used to be a search through paper became a single sheet that could be searched in seconds. Where a handwritten change was hard to read, we flagged it for confirmation instead of guessing.",
+      "Next, we exported the billing report from their software and uploaded that Excel to AI as well. The idea was to let past invoices tell us how each customer actually wanted to be billed. AI looked at which delivery challans had been grouped into which invoices and picked out the patterns. This customer is billed separately for each order number. That one accepts multiple order numbers in one invoice. This one combines different types of job work in a single invoice.",
+      "Finally, it pulled the rates and the billing patterns into one consolidated sheet. For any customer, the team could now see the agreed rates and exactly how that customer expects their delivery challans to be grouped, side by side. In effect, we gave the junior accountant the hand-holding that never happened. The invoicing stayed in the existing software. We just added the missing guide.",
+      "## What was the result?",
+      "The same invoice that took 25 minutes now takes about 5. No hunting, no second-guessing, no guesswork.",
+      "No new system. No big spend. And the company could manage without rushing into a senior hire.",
+      "To be clear, this isn't an argument against hiring. If the process is sound and the workload is still too heavy, hire. But look at the hours being lost first.",
+      "## What to check before adding headcount",
+      "• Is the real delay in the work, or in searching for information?",
+      "• Are customer-specific rules sitting in one person's head?",
+      "• Can your existing records, such as signed quotes and past billing reports, be organised into one reference?",
+      "• Are unclear instructions flagged for confirmation, instead of assumed?",
+      "A CFO's role goes beyond entries and compliance. It's questioning the assumption behind a cost before that cost is added. Sometimes the answer isn't another employee. It's making the information you already have work harder for you.",
+      "Have you seen a hiring decision that was really a process problem? I'd like to hear about it in the comments."
+    ]
+  },
   {
     slug: "structuring-a-growth-partnership",
     draft: true,

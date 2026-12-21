@@ -44,7 +44,7 @@ export function MorphTo() {
     const show = () => {
       if (img) img.style.opacity = ""; // notes with a video hero have no image to animate
     };
-    if (!from || !img || from.href !== location.pathname) return show();
+    if (!from || !img || img.dataset.wide || from.href !== location.pathname) return show(); // a wide image would stretch if morphed from the square card
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
     const to = img.getBoundingClientRect();
     if (!to.width || !to.height) return show();

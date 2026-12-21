@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="pba standalone art">
       <AdvisoryHeader base="/" bookHref="/#book" />
       <article>
-        <div className={a.video ? "art-top wide" : "art-top"}>
+        <div className={a.video || a.wide ? "art-top wide" : "art-top"}>
           <div className="wrap art-top-in">
             <div className="art-hero">
               {/* the inline script below may set opacity before React loads, so skip the hydration check on this tag */}
@@ -102,8 +102,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 <video className="art-video" src={a.video} poster={a.image} autoPlay loop muted playsInline disablePictureInPicture preload="auto" aria-label={a.imageAlt} />
               ) : (
                 <>
-                  <img src={a.image} alt={a.imageAlt} suppressHydrationWarning />
-                  <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_MORPH }} />
+                  <img className={a.wide ? "art-wide" : undefined} src={a.image} alt={a.imageAlt} data-wide={a.wide ? "1" : undefined} suppressHydrationWarning />
+                  {a.wide ? null : <script dangerouslySetInnerHTML={{ __html: HIDE_UNTIL_MORPH }} />}
                 </>
               )}
             </div>
